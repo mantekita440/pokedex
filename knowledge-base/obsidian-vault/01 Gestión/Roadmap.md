@@ -25,3 +25,10 @@ gantt
 ```
 
 > Ajusta las fechas a tu calendario real.
+
+## Relacionado
+
+- [[Objetivos y alcance]]
+- [[2026-12-02 Reunión de arranque]]
+- [[ADR-0004 BookStack y Obsidian como base de conocimiento]]
+- [[Roles y responsabilidades]]

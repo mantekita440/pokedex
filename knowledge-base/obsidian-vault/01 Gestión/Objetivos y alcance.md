@@ -24,3 +24,9 @@ Desplegar una aplicación web real (la Pokédex PHP + MySQL) de forma **reproduc
 | Pruebas de humo superadas | 12/12 | `./tests/smoke.sh` |
 | Decisiones relevantes con ADR | 100 % | Revisión de [[00 Inicio]] |
 | Incidencias con causa y solución documentadas | 100 % | Carpeta 04 Incidencias |
+
+## Relacionado
+
+- [[Roadmap]]
+- [[Roles y responsabilidades]]
+- [[ADR-0001 Docker Compose en lugar de XAMPP]]

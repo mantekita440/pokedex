@@ -29,3 +29,10 @@ La práctica pide desplegar al menos dos herramientas de gestión del conocimien
 - ✅ Obsidian = Markdown plano → mismos ficheros en Git que el resto del proyecto.
 - ⚠️ BookStack no pinta Mermaid de serie: se añade un script en la cabecera personalizada.
 - ⚠️ Hay que decidir qué va en cada sitio (ver la regla de oro en [[00 Inicio]]).
+
+## Relacionado
+
+- [[2026-12-02 Reunión de arranque]]
+- [[INC-001 BookStack no arranca sin APP_KEY]]
+- [[Roles y responsabilidades]]
+- [[Roadmap]]

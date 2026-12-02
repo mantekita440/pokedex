@@ -33,3 +33,10 @@ docker compose exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "ALTER US
 
 ## Prevención
 Aviso destacado en `docs/deployment.md` (paso 5) y fila en la tabla de resolución de problemas de `docs/user_manual.md`.
+
+## Relacionado
+
+- [[ADR-0002 MySQL 8.4 LTS]]
+- [[ADR-0003 Usuario de solo lectura para la web]]
+- [[MySQL]]
+- [[Docker Compose]]

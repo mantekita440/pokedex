@@ -22,3 +22,10 @@ La web se conecta con el usuario `pokedex_web`, creado en el primer arranque por
 ## Consecuencias
 - ✅ Principio de mínimo privilegio.
 - ⚠️ Las credenciales del usuario se fijan en el primer arranque; cambiarlas después requiere `ALTER USER` (ver [[INC-002 Access denied tras cambiar DB_PASSWORD]]).
+
+## Relacionado
+
+- [[ADR-0002 MySQL 8.4 LTS]]
+- [[MySQL]]
+- [[INC-002 Access denied tras cambiar DB_PASSWORD]]
+- [[Roles y responsabilidades]]

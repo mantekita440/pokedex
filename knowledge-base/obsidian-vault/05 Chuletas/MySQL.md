@@ -17,3 +17,9 @@ SELECT COUNT(*) FROM pokemon;                      -- 1025
 SHOW GRANTS FOR 'pokedex_web'@'%';                 -- solo SELECT
 SELECT nombre FROM pokemon WHERE nombre LIKE 'pika%';
 ```
+
+## Relacionado
+
+- [[ADR-0002 MySQL 8.4 LTS]]
+- [[ADR-0003 Usuario de solo lectura para la web]]
+- [[INC-002 Access denied tras cambiar DB_PASSWORD]]

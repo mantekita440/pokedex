@@ -28,3 +28,9 @@ docker compose up -d
 
 ## Prevención
 Paso añadido en la guía de despliegue de BookStack (`knowledge-base/README.md`).
+
+## Relacionado
+
+- [[ADR-0004 BookStack y Obsidian como base de conocimiento]]
+- [[Docker Compose]]
+- [[Git]]
