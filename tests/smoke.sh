@@ -22,6 +22,16 @@ comprobar() {   # comprobar "descripción" ruta código_esperado [texto_esperado
 }
 
 echo "Probando $BASE"
+
+# Si no hay conexión, todas las comprobaciones fallarían igual: avisamos una sola vez y con la causa probable.
+codigo_base=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "${BASE}/health.php")
+if [[ "$codigo_base" == "000" ]]; then
+    echo "ERROR  No hay conexión con $BASE (curl no recibe respuesta)."
+    echo "       - Con docker-compose.npm.yml o .https.yml la web NO publica el puerto 8080:"
+    echo "         pasa la URL pública -> ./tests/smoke.sh https://tu-dominio"
+    echo "       - Con el compose básico comprueba que el contenedor está arriba: docker compose ps"
+    exit 2
+fi
 comprobar "Estado (health.php)"              "/health.php"                                200 '"status":"ok"'
 comprobar "Listado completo"                 "/"                                          200 '1025 Pokémon'
 comprobar "Búsqueda por nombre"              "/?vista=pokemon&q=pika"                     200 'Pikachu'

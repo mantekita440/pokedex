@@ -117,6 +117,7 @@ Para reducir el riesgo de aislamiento, si prefieres que los proyectos no se vean
 |---|---|---|
 | `network ... declared as external, but could not be found` | `NPM_NETWORK` mal escrito | Repite el paso 2 y copia el nombre exacto |
 | NPM muestra **502 Bad Gateway** | NPM y `pokedex-web` no comparten red, o el nombre/puerto del destino está mal | `docker network inspect NOMBRE_RED` debe listar `npm` y `pokedex-web`; destino `pokedex-web` puerto `80`, esquema `http` |
+| NPM muestra **500 Internal Server Error** y el log de NPM dice `invalid port in upstream` | El campo *Forward Hostname* contiene el puerto (`pokedex-web:80`) o un carácter invisible al pegar; el puerto sale duplicado (`:80:80`) o corrupto | Sin tocar la app: en el Proxy Host deja el hostname solo como `pokedex-web`, puerto `80` aparte. Si persiste, borra el Proxy Host y créalo de nuevo **tecleando** los valores. Diagnóstico: `docker exec npm sh -c 'tail -n 20 /data/logs/proxy-host-*_error.log'` (si Apache no registra peticiones, el fallo está en NPM) |
 | Error al pedir el certificado | El DNS de `pokedex` no apunta al VPS | `nslookup pokedex.asir4life.com`; espera a la propagación |
 | `container name "/pokedex-web" is already in use` | Quedó un contenedor de un intento anterior | `docker rm -f pokedex-web` y repite el despliegue |
 | Cambié contraseñas y `db` no arranca sano | MySQL conserva las del primer arranque | Ver [user_manual.md, caso 5](user_manual.md#resolución-de-problemas) |
