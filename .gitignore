@@ -1,0 +1,12 @@
+# Secretos: nunca se suben los .env reales
+.env
+knowledge-base/bookstack/.env
+knowledge-base/bookstack/data/
+
+# Copias de seguridad locales
+backups/
+*.sql.gz
+
+# Obsidian: estado local de cada usuario
+knowledge-base/obsidian-vault/.obsidian/workspace*.json
+knowledge-base/obsidian-vault/.trash/
