@@ -12,3 +12,8 @@ tags: [chuleta, git]
 | Quién cambió cada línea | `git blame docs/deployment.md` |
 
 Mensajes de commit: `docs:`, `feat:`, `fix:`, `chore:` + qué y por qué.
+
+## Relacionado
+
+- [[INC-001 BookStack no arranca sin APP_KEY]]
+- [[ADR-0004 BookStack y Obsidian como base de conocimiento]]

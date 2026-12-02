@@ -24,3 +24,10 @@ owner: "@TU_NOMBRE"
 
 ## Próxima reunión
 Revisión del despliegue (fecha por fijar).
+
+## Relacionado
+
+- [[ADR-0001 Docker Compose en lugar de XAMPP]]
+- [[ADR-0004 BookStack y Obsidian como base de conocimiento]]
+- [[Objetivos y alcance]]
+- [[Roadmap]]

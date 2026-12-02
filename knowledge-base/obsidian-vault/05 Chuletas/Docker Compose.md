@@ -18,3 +18,9 @@ tags: [chuleta, docker]
 
 > [!warning]
 > Los scripts de `/docker-entrypoint-initdb.d` solo se ejecutan con el volumen **vacío**. Ver [[INC-002 Access denied tras cambiar DB_PASSWORD]].
+
+## Relacionado
+
+- [[ADR-0001 Docker Compose en lugar de XAMPP]]
+- [[INC-001 BookStack no arranca sin APP_KEY]]
+- [[INC-002 Access denied tras cambiar DB_PASSWORD]]
