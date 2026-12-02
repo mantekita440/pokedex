@@ -1,0 +1,17 @@
+# Variante para servidores que ya tienen Nginx Proxy Manager (NPM).
+# NPM se encarga del dominio y del certificado; la web NO publica ningún puerto
+# y solo es alcanzable desde NPM a través de una red Docker compartida.
+#
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.npm.yml up -d --build
+# Requiere NPM_NETWORK en .env: el nombre de la red Docker donde está el contenedor de NPM.
+services:
+  web:
+    container_name: pokedex-web      # nombre que se escribe en NPM como destino
+    ports: !reset []                 # sin puertos publicados en el host
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${NPM_NETWORK}

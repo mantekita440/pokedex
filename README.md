@@ -53,6 +53,7 @@ Abre `http://IP_DE_LA_VM:8080`.
 | [docs/architecture.md](docs/architecture.md) | Desarrollo, profesora | Contenedores, flujo de peticiones, arranque, modelo de datos |
 | [docs/deployment.md](docs/deployment.md) | Sysadmin, nuevo miembro | Despliegue desde una VM vacía, operación y copias de seguridad |
 | [docs/deployment-vps.md](docs/deployment-vps.md) | Sysadmin | Despliegue en VPS Debian 13 con dominio y HTTPS |
+| [docs/deployment-vps-npm.md](docs/deployment-vps-npm.md) | Sysadmin | Despliegue detrás de Nginx Proxy Manager |
 | [docs/api.md](docs/api.md) | Desarrollo, integraciones | Rutas, parámetros y respuestas JSON |
 | [docs/user_manual.md](docs/user_manual.md) | Usuario final, soporte | Manual de uso con capturas y resolución de problemas |
 | [knowledge-base/](knowledge-base/README.md) | Equipo | Base de conocimiento: BookStack (wiki) y Obsidian (bitácora) |
@@ -74,7 +75,8 @@ pokedex/
 ├── tests/smoke.sh          # Prueba de humo tras desplegar
 ├── Dockerfile
 ├── docker-compose.yml
-├── docker-compose.https.yml  # Añade Caddy + HTTPS para un dominio
+├── docker-compose.https.yml  # Variante: Caddy + HTTPS (servidor sin proxy)
+├── docker-compose.npm.yml    # Variante: detrás de Nginx Proxy Manager
 └── .env.example            # Plantilla de variables de entorno (sin secretos)
 ```
 

@@ -20,6 +20,7 @@ flowchart TD
 | [architecture.md](architecture.md) | Contenedores y red, flujo de una petición, primer arranque, modelo de datos, seguridad |
 | [deployment.md](deployment.md) | Requisitos, instalación de Docker, variables de entorno, despliegue, verificación, copias de seguridad |
 | [deployment-vps.md](deployment-vps.md) | Despliegue en un VPS Debian 13 con dominio propio y HTTPS automático (Caddy) |
+| [deployment-vps-npm.md](deployment-vps-npm.md) | Despliegue detrás de Nginx Proxy Manager (la variante usada en el VPS de OVH) |
 | [api.md](api.md) | Rutas, parámetros y respuestas (HTML y JSON) con ejemplos `curl` |
 | [user_manual.md](user_manual.md) | Manual de usuario con capturas y guía de resolución de problemas |
 

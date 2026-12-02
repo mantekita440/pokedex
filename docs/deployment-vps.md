@@ -2,6 +2,8 @@
 
 Variante de [deployment.md](deployment.md) para un servidor público: **Debian 13 (trixie)**, subdominio `pokedex.asir4life.com` y certificado HTTPS automático con [Caddy](https://caddyserver.com/). Si solo quieres probar en una VM local, usa la guía normal.
 
+> **¿Ya tienes Nginx Proxy Manager en el servidor?** Entonces los puertos 80 y 443 están ocupados y esta variante (Caddy) fallará con `port is already allocated`. Usa [deployment-vps-npm.md](deployment-vps-npm.md).
+
 ```mermaid
 flowchart LR
     U([Navegador]) -->|"https://pokedex.asir4life.com<br/>:443"| C[caddy<br/>HTTPS + Let's Encrypt]
