@@ -56,49 +56,54 @@ docker compose logs -f bookstack     # esperar a que termine la migración de la
 
 Abre `http://IP_DE_LA_VM:6875` e inicia sesión con el administrador por defecto: **`admin@admin.com` / `password`**. **Cámbialos inmediatamente** (avatar › *Mi cuenta* / *Editar perfil*).
 
-### 1.2 Configuración inicial
+### Variante en un servidor público detrás de Nginx Proxy Manager
 
-1. **Idioma**: avatar › *Mi cuenta* › *Preferencias* › Español.
-2. **Nombre de la aplicación**: *Ajustes* › *Personalización* › «Wiki Pokédex».
-3. **Diagramas Mermaid**: BookStack no los dibuja de serie. Pega el contenido de [`bookstack/mermaid-head.html`](bookstack/mermaid-head.html) en *Ajustes* › *Personalización* › *Contenido HTML personalizado en la cabecera*. A partir de ahí, los bloques ` ```mermaid ` escritos con el editor Markdown se muestran como diagramas al ver la página. Existe una versión más completa en el [hack oficial *Mermaid Viewer*](https://www.bookstackapp.com/hacks/mermaid-viewer).
-4. **Usuarios y roles**: *Ajustes* › *Usuarios*. Un usuario por miembro del equipo con rol **Editor**; la profesora, con rol **Visor**.
-5. **Editor por defecto** (opcional): *Ajustes* › *Personalización* › editor Markdown, para escribir igual que en el repositorio.
+Ejemplo: BookStack en `wiki.asir4life.com`, en el mismo servidor que ya tiene NPM. Sigue los pasos en orden.
 
-### 1.3 Estructura de la wiki
+**Paso 1 · DNS.** En tu proveedor de dominio crea un registro `A` con nombre `wiki` que apunte a la IP del servidor. Comprueba que ya resuelve: `nslookup wiki.asir4life.com`.
 
-Jerarquía *Estantes › Libros › Capítulos › Páginas*, siguiendo el ciclo de vida del proyecto:
+**Paso 2 · Averigua la red de NPM.** Es la misma que usaste con la Pokédex:
 
-```mermaid
-flowchart TB
-    W((Wiki Pokédex))
-    W --> E1[Estante 1 · Visión general]
-    W --> E2[Estante 2 · Arquitectura y diseño]
-    W --> E3[Estante 3 · Operaciones y despliegue]
-    W --> E4[Estante 4 · Incidencias y mantenimiento]
-    E1 --> L1[Libro: Gestión y planificación] --> P1["Objetivos, alcance y KPI<br/>Roles y responsabilidades<br/>Actas y roadmap"]
-    E2 --> L2[Libro: Diseño técnico] --> P2["Arquitectura → enlace a docs/architecture.md<br/>Modelo de datos (ERD)<br/>Capítulo ADR: una página por decisión"]
-    E3 --> L3[Libro: Manuales de sistema] --> P3["Aprovisionamiento de la VM<br/>Despliegue → enlace a docs/deployment.md<br/>Copias de seguridad y recuperación"]
-    E4 --> L4[Libro: Soporte técnico] --> P4["Runbook: la Pokédex no responde<br/>Registro de incidencias (post-mortem)"]
+```bash
+docker inspect npm --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{"\n"}}{{end}}'
 ```
 
-Buenas prácticas aplicadas:
+**Paso 3 · Prepara la configuración.**
 
-- **Dueño por página**: cada página crítica indica al principio quién la mantiene.
-- **Historial**: *Revisiones* de cada página muestra quién cambió qué y cuándo; se puede comparar y restaurar.
-- **Sin duplicados**: los procedimientos que ya están en `/docs` se enlazan, no se copian.
+```bash
+cd ~/stacks/pokedex/knowledge-base/bookstack      # ajusta la ruta a donde esté tu clon
+cp .env.example .env
+docker run -it --rm --entrypoint /bin/bash lscr.io/linuxserver/bookstack:latest appkey
+nano .env
+```
 
-### 1.4 Operación
+En `.env` cambia solo esto: `APP_URL=https://wiki.asir4life.com` (con `https`, sin puerto ni `/` final), `APP_KEY` (pega la clave que ha mostrado el comando), las dos contraseñas y `NPM_NETWORK` (el nombre del paso 2).
 
-| Tarea | Comando (desde `knowledge-base/bookstack`) |
+**Paso 4 · Despliega sin publicar puertos.**
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.npm.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.npm.yml ps      # bookstack-db en "healthy"
+```
+
+**Paso 5 · Proxy Host en NPM.** *Hosts › Proxy Hosts › Add Proxy Host*. Teclea los valores a mano, sin pegar:
+
+| Campo | Valor |
 |---|---|
-| Estado / logs | `docker compose ps` · `docker compose logs -f bookstack` |
-| Copia de la base de datos | `docker compose exec -T bookstack-db sh -c 'exec mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" bookstack' \| gzip > bookstack_$(date +%F).sql.gz` |
-| Copia completa (BD + imágenes subidas) | `docker compose stop && sudo tar czf bookstack_$(date +%F).tgz data/ && docker compose start` |
-| Actualizar | `docker compose pull && docker compose up -d` |
+| Domain Names | `wiki.asir4life.com` |
+| Scheme | `http` |
+| Forward Hostname / IP | `bookstack-web` (sin `:80`) |
+| Forward Port | `80` |
+| Block Common Exploits | Activado |
+| Cache Assets / Websockets | Desactivados |
 
-Las páginas y libros se pueden exportar desde la propia interfaz (menú *Exportar*: PDF, HTML, Markdown, texto o ZIP portable).
+En la pestaña **SSL**: *Request a new SSL Certificate*, **Force SSL** y **HTTP/2** activados, **HSTS Subdomains** desactivado. Deja **Advanced** vacío y pulsa *Save*.
 
----
+**Paso 6 · Primer acceso y seguridad.** Abre `https://wiki.asir4life.com`, entra con `admin@admin.com` / `password` y **cambia ambos de inmediato**. Si quieres evitar cualquier riesgo, antes del paso 5 asigna al Proxy Host una *Access List* y quítala cuando hayas cambiado la contraseña.
+
+**Paso 7 · Mermaid.** Sigue el punto 3 de la sección siguiente (HTML personalizado en la cabecera).
+
+Si el navegador muestra **500** y el log de NPM dice `invalid port in upstream`, el campo *Forward Hostname* contiene `:80` o un carácter invisible: bórralo y vuelve a teclearlo.
 
 ## 2. Obsidian (bitácora en Markdown + Git)
 

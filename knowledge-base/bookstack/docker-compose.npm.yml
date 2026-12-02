@@ -1,0 +1,15 @@
+# Variante para servidores que ya tienen Nginx Proxy Manager (NPM).
+# Quita el puerto publicado y conecta BookStack a la red de NPM.
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.npm.yml up -d
+services:
+  bookstack:
+    container_name: bookstack-web
+    ports: !reset []
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${NPM_NETWORK}
