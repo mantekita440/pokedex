@@ -19,6 +19,7 @@ flowchart TD
 |---|---|
 | [architecture.md](architecture.md) | Contenedores y red, flujo de una petición, primer arranque, modelo de datos, seguridad |
 | [deployment.md](deployment.md) | Requisitos, instalación de Docker, variables de entorno, despliegue, verificación, copias de seguridad |
+| [deployment-vps.md](deployment-vps.md) | Despliegue en un VPS Debian 13 con dominio propio y HTTPS automático (Caddy) |
 | [api.md](api.md) | Rutas, parámetros y respuestas (HTML y JSON) con ejemplos `curl` |
 | [user_manual.md](user_manual.md) | Manual de usuario con capturas y guía de resolución de problemas |
 

@@ -67,7 +67,7 @@ docker run --rm hello-world      # debe mostrar "Hello from Docker!"
 
 ```bash
 cd ~
-git clone https://github.com/TU_USUARIO/pokedex.git
+git clone https://github.com/mantekita440/pokedex.git
 cd pokedex
 ```
 

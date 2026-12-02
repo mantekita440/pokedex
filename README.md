@@ -35,7 +35,7 @@ flowchart LR
 Requisitos: Linux con Docker Engine y el plugin Compose ([guía completa paso a paso](docs/deployment.md)).
 
 ```bash
-git clone https://github.com/TU_USUARIO/pokedex.git
+git clone https://github.com/mantekita440/pokedex.git
 cd pokedex
 cp .env.example .env               # cambia las dos contraseñas
 docker compose up -d --build
@@ -52,6 +52,7 @@ Abre `http://IP_DE_LA_VM:8080`.
 | [docs/README.md](docs/README.md) | Todos | Índice y por dónde empezar según tu rol |
 | [docs/architecture.md](docs/architecture.md) | Desarrollo, profesora | Contenedores, flujo de peticiones, arranque, modelo de datos |
 | [docs/deployment.md](docs/deployment.md) | Sysadmin, nuevo miembro | Despliegue desde una VM vacía, operación y copias de seguridad |
+| [docs/deployment-vps.md](docs/deployment-vps.md) | Sysadmin | Despliegue en VPS Debian 13 con dominio y HTTPS |
 | [docs/api.md](docs/api.md) | Desarrollo, integraciones | Rutas, parámetros y respuestas JSON |
 | [docs/user_manual.md](docs/user_manual.md) | Usuario final, soporte | Manual de uso con capturas y resolución de problemas |
 | [knowledge-base/](knowledge-base/README.md) | Equipo | Base de conocimiento: BookStack (wiki) y Obsidian (bitácora) |
@@ -73,6 +74,7 @@ pokedex/
 ├── tests/smoke.sh          # Prueba de humo tras desplegar
 ├── Dockerfile
 ├── docker-compose.yml
+├── docker-compose.https.yml  # Añade Caddy + HTTPS para un dominio
 └── .env.example            # Plantilla de variables de entorno (sin secretos)
 ```
 

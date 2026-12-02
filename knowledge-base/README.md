@@ -109,7 +109,7 @@ La bóveda está en [`obsidian-vault/`](obsidian-vault/00%20Inicio.md) y ya cont
 1. Descarga Obsidian desde [obsidian.md](https://obsidian.md/download) (Windows, macOS, Linux; gratuito).
 2. Clona el repositorio **en tu equipo** (necesitas Git instalado):
    ```bash
-   git clone https://github.com/TU_USUARIO/pokedex.git
+   git clone https://github.com/mantekita440/pokedex.git
    ```
 3. En Obsidian: *Abrir carpeta como bóveda* › selecciona `pokedex/knowledge-base/obsidian-vault` › *Confiar en el autor*.
 4. Abre la nota **00 Inicio**: es el índice de toda la bóveda.

@@ -1,0 +1,10 @@
+# Caddy obtiene y renueva solos los certificados de Let's Encrypt para {$DOMAIN}
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:80
+}
+
+# www.<dominio> redirige al dominio principal (requiere un registro DNS para www)
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

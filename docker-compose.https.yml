@@ -1,0 +1,28 @@
+# Añade HTTPS automático (Let's Encrypt) con Caddy delante de la web.
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+# Requiere DOMAIN en .env y que el DNS del dominio apunte a la IP del servidor.
+services:
+  web:
+    # La web ya no se publica directamente: solo es accesible a través de Caddy
+    ports: !reset []
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data        # certificados: no borrar
+      - caddy_config:/config
+    depends_on:
+      - web
+    networks: [backend]
+
+volumes:
+  caddy_data:
+  caddy_config:

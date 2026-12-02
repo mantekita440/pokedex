@@ -8,7 +8,7 @@ Cuaderno de bitácora oficial del proyecto. Aquí se registra lo que **no** cabe
 
 > [!info] Regla de oro
 > La documentación técnica *de la versión actual* (arquitectura, despliegue, API, manual) vive en el repositorio, carpeta `/docs`. Esta bóveda **enlaza** a ella, nunca la copia.
-> Repositorio: https://github.com/TU_USUARIO/pokedex
+> Repositorio: https://github.com/mantekita440/pokedex
 
 ## Mapa de la bóveda
 
