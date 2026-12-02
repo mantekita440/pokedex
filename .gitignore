@@ -10,3 +10,5 @@ backups/
 # Obsidian: estado local de cada usuario
 knowledge-base/obsidian-vault/.obsidian/workspace*.json
 knowledge-base/obsidian-vault/.trash/
+knowledge-base/obsidian-vault/.obsidian/plugins/
+knowledge-base/obsidian-vault/.obsidian/workspace*.json

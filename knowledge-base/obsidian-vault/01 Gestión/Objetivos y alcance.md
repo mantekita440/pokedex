@@ -1,6 +1,7 @@
 ---
-tags: [gestion]
-owner: "@TU_NOMBRE"
+tags:
+  - gestion
+owner: Andrés Manteca Arcas
 actualizado: 2026-12-02
 ---
 # Objetivos y alcance

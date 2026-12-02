@@ -1,6 +1,14 @@
 ---
-tags: [moc]
-owner: "@TU_NOMBRE"
+tags:
+  - moc
+  - acta
+  - adr
+  - incidencia
+owner: Andrés Manteca Arcas
+fecha: 2026-12-02
+asistentes: []
+estado: Abierta
+severidad: media
 ---
 # 🗂️ Bitácora del proyecto Pokédex
 
@@ -26,7 +34,65 @@ flowchart LR
 ## Gestión
 - [[Objetivos y alcance]]
 - [[Roles y responsabilidades]]
-- [[Roadmap]]
+- [[Roadmap]]# Acta · 2026-12-02 · 00 Inicio
+
+## Orden del día
+1.
+
+## Acuerdos
+-
+
+## Tareas
+- [ ] Tarea — @responsable — fecha límite
+
+## Próxima reunión
+# ADR-XXXX · 00 Inicio
+
+## Estado
+Propuesta · 2026-12-02
+
+## Contexto
+¿Qué problema o necesidad obliga a decidir? ¿Qué restricciones hay?
+
+## Decisión
+Qué se hace, en una o dos frases claras.
+
+## Alternativas consideradas
+| Opción | A favor | En contra |
+|---|---|---|
+|  |  |  |
+
+## Consecuencias
+- ✅ Positivas
+- ⚠️ Negativas o riesgos
+# INC-XXX · 00 Inicio
+
+## Síntoma
+Qué se observa (mensaje exacto, captura).
+
+## Diagnóstico
+Comandos ejecutados y su salida.
+
+## Causa raíz
+
+## Solución
+Pasos exactos que lo arreglaron.
+
+## Prevención
+Qué se cambió (documentación, configuración) para que no se repita.
+# Acta · 2026-12-02 · 00 Inicio
+
+## Orden del día
+1.
+
+## Acuerdos
+-
+
+## Tareas
+- [ ] Tarea — @responsable — fecha límite
+
+## Próxima reunión
+
 
 ## Actas de reuniones
 - [[2026-12-02 Reunión de arranque]]
