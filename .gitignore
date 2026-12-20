@@ -12,3 +12,9 @@ knowledge-base/obsidian-vault/.obsidian/workspace*.json
 knowledge-base/obsidian-vault/.trash/
 knowledge-base/obsidian-vault/.obsidian/plugins/
 knowledge-base/obsidian-vault/.obsidian/workspace*.json
+
+# Ficheros generados para la IA (pueden contener datos de BookStack)
+contexto-ia.md
+bookstack-export/
+.mcp.json
+claude_desktop_config.json

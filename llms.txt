@@ -1,0 +1,21 @@
+# Pokédex (PI-1 · 2º ASIR)
+
+> Aplicación web en PHP y MySQL con 1025 Pokémon, desplegada con Docker Compose y documentada con Docs as Code. Incluye una base de conocimiento con BookStack y Obsidian.
+
+## Documentación
+
+- [Índice por roles](https://github.com/mantekita440/pokedex/blob/main/docs/README.md): por dónde empezar según quién eres
+- [Arquitectura](https://github.com/mantekita440/pokedex/blob/main/docs/architecture.md): componentes, diagramas y seguridad
+- [Despliegue local](https://github.com/mantekita440/pokedex/blob/main/docs/deployment.md): Docker Compose paso a paso
+- [Despliegue en VPS con NPM](https://github.com/mantekita440/pokedex/blob/main/docs/deployment-vps-npm.md): subdominio y HTTPS
+- [API](https://github.com/mantekita440/pokedex/blob/main/docs/api.md): rutas y respuestas
+- [Manual de usuario](https://github.com/mantekita440/pokedex/blob/main/docs/user_manual.md): uso y resolución de problemas
+
+## Gestión del conocimiento
+
+- [Guía de BookStack y Obsidian](https://github.com/mantekita440/pokedex/blob/main/knowledge-base/README.md)
+- [Bóveda de Obsidian](https://github.com/mantekita440/pokedex/tree/main/knowledge-base/obsidian-vault): ADR, incidencias y actas
+
+## Opcional
+
+- [Integración con IA](https://github.com/mantekita440/pokedex/blob/main/ai/README.md): MCP y alternativas sin MCP

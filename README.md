@@ -57,6 +57,7 @@ Abre `http://IP_DE_LA_VM:8080`.
 | [docs/api.md](docs/api.md) | Desarrollo, integraciones | Rutas, parámetros y respuestas JSON |
 | [docs/user_manual.md](docs/user_manual.md) | Usuario final, soporte | Manual de uso con capturas y resolución de problemas |
 | [knowledge-base/](knowledge-base/README.md) | Equipo | Base de conocimiento: BookStack (wiki) y Obsidian (bitácora) |
+| [ai/](ai/README.md) | Todos | Integración con asistentes de IA, con y sin MCP |
 
 ## Estructura del repositorio
 
@@ -72,6 +73,8 @@ pokedex/
 ├── docker/apache-pokedex.conf
 ├── docs/                   # Documentación técnica (Docs as Code)
 ├── knowledge-base/         # BookStack (docker compose) + bóveda de Obsidian
+├── ai/                     # Integración con IA: MCP de ejemplo y scripts
+├── AGENTS.md · llms.txt    # Contexto para asistentes de IA
 ├── tests/smoke.sh          # Prueba de humo tras desplegar
 ├── Dockerfile
 ├── docker-compose.yml

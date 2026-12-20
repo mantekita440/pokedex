@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e", "GITHUB_READ_ONLY=1",
+        "-e", "GITHUB_TOOLSETS=repos,issues,pull_requests",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "PEGA_AQUI_UN_TOKEN_DE_GRANO_FINO_SOLO_LECTURA" }
+    },
+    "obsidian-ficheros": {
+      "command": "cmd",
+      "args": [
+        "/c", "npx", "-y", "@modelcontextprotocol/server-filesystem",
+        "C:\\Users\\andre\\pokedex\\knowledge-base\\obsidian-vault"
+      ]
+    },
+    "obsidian": {
+      "command": "cmd",
+      "args": [
+        "/c", "npx", "-y", "mcp-remote@latest",
+        "http://127.0.0.1:27123/mcp/",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": { "AUTH_HEADER": "Bearer PEGA_AQUI_LA_CLAVE_DE_LOCAL_REST_API" }
+    },
+    "bookstack": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "bookstack-mcp"],
+      "env": {
+        "BOOKSTACK_BASE_URL": "https://wiki.asir4life.com",
+        "BOOKSTACK_TOKEN_ID": "PEGA_AQUI_EL_TOKEN_ID",
+        "BOOKSTACK_TOKEN_SECRET": "PEGA_AQUI_EL_TOKEN_SECRET",
+        "BOOKSTACK_ENABLE_WRITE": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e", "GITHUB_READ_ONLY=1",
+        "-e", "GITHUB_TOOLSETS=repos,issues,pull_requests",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PAT}" }
+    },
+    "obsidian-ficheros": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./knowledge-base/obsidian-vault"]
+    },
+    "bookstack": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "bookstack-mcp"],
+      "env": {
+        "BOOKSTACK_BASE_URL": "${BOOKSTACK_BASE_URL}",
+        "BOOKSTACK_TOKEN_ID": "${BOOKSTACK_TOKEN_ID}",
+        "BOOKSTACK_TOKEN_SECRET": "${BOOKSTACK_TOKEN_SECRET}",
+        "BOOKSTACK_ENABLE_WRITE": "false"
+      }
+    }
+  }
+}
